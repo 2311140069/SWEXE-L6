@@ -1,0 +1,14 @@
+<h1>商品一覧</h1>
+
+<%= link_to "商品追加", new_product_path %> |
+<%= link_to "カートを見る", cart_path(current_cart) %>
+
+<ul>
+  <% @products.each do |p| %>
+    <li>
+      <%= p.name %>（<%= p.price %>円）
+      <%= button_to "カートに追加", cart_items_path(product_id: p.id), method: :post %>
+      <%= link_to "削除", product_path(p), method: :delete, data: { confirm: "本当に削除しますか？" } %>
+    </li>
+  <% end %>
+</ul>

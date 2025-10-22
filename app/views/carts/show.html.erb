@@ -1,0 +1,18 @@
+<h1>カートの中身</h1>
+
+<%= link_to "商品一覧に戻る", products_path %>
+
+<% if @cart_items.any? %>
+  <ul>
+    <% @cart_items.each do |ci| %>
+      <li>
+        <%= ci.product.name %>（<%= ci.product.price %>円 × <%= ci.quantity %>個）
+        小計：<%= ci.product.price * ci.quantity %>円
+        <%= button_to "削除", cart_item_path(ci), method: :delete %>
+      </li>
+    <% end %>
+  </ul>
+  <h3>合計：<%= @cart.total_price %>円</h3>
+<% else %>
+  <p>カートは空です。</p>
+<% end %>

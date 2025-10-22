@@ -1,0 +1,7 @@
+<h1>商品を追加</h1>
+
+<%= form_with model: @product do |f| %>
+  <p>商品名：<%= f.text_field :name %></p>
+  <p>価格：<%= f.number_field :price %></p>
+  <%= f.submit "登録" %>
+<% end %>
